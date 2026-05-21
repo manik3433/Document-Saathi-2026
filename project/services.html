@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Services | Document Saathi 2026</title>
+
+<script src="project.js"></script>
+<link rel="stylesheet" href="style1.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    overflow-x:hidden;
+      background-image: url('project11.png');
+}
+
+.navbar{
+    width:100%;
+    height:60px;
+    background:#152836;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:0 20px;
+    position:fixed;
+    top:0;
+    left:0;
+   z-index: 2000;
+}
+
+.logo-btn{
+    padding:8px 18px;
+    background:#647b85;
+    border-radius:20px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu-btn{
+    font-size:30px;
+    cursor:pointer;
+    color:white;
+}
+
+.sidenav{
+    height:100vh;
+    width:0;
+    position:fixed;
+    top:0;
+    left:0;
+    background:#152836;
+    overflow-x:hidden;
+    transition:0.5s;
+    padding-top:60px;
+    z-index:2000;
+}
+
+.sidenav a{
+    display:block;
+    padding:12px 30px;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+}
+
+.sidenav a:hover{
+    background:#273275;
+}
+
+.closebtn{
+    position:absolute;
+    top:0;
+    right:20px;
+    font-size:35px;
+}
+
+.products{
+    width:100%;
+    min-height:100vh;
+    padding:100px 5% 50px;
+    text-align:center;
+}
+
+.explore{
+    border:none;
+    background:#152836;
+    color:white;
+    padding:15px 30px;
+    border-radius:20px;
+    margin-bottom:40px;
+}
+
+.product-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:300px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card-img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.h7{
+    padding:20px;
+    color:black;
+    text-decoration:none;
+}
+
+.service-link{
+    text-decoration:none;
+}
+
+@media(max-width:768px){
+
+    .product-box{
+        flex-direction:column;
+    }
+
+    .card{
+        width:95%;
+        max-width:350px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <span class="menu-btn" onclick="openNav()">&#9776;</span>
+
+    <a class="logo-btn" href="project.html">
+        Document Saathi 2026
+    </a>
+
+</header>
+
+<div id="mySidenav" class="sidenav">
+
+    <a href="javascript:void(0)"
+    class="closebtn"
+    onclick="closeNav()">&times;</a>
+
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="faqs.html">FAQs</a>
+    <a href="rating.html">Rating</a>
+    <a href="#">Contact us</a>
+    <a href="#">+91 800.....00</a>
+
+</div>
+
+<section class="products">
+
+    <button class="explore">
+        <h1>Explore Services</h1>
+    </button>
+
+    <div class="product-box">
+
+        <div class="card">
+
+            <img class="card-img"
+            src="https://www.bing.com/th/id/OSK.e3e94845ae87804449cc03df0004c403?w=224&h=200&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1"
+            alt="Aadhar Card">
+
+            <a href="subpage1.html"
+            class="service-link">
+
+                <h3 class="h7">
+                    Aadhar Card Services
+                </h3>
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <img class="card-img"
+            src="project9.webp"
+            alt="Passport">
+
+            <a href="subpage2.html"
+            class="service-link">
+
+                <h3 class="h7">
+                    Passport Services
+                </h3>
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <img class="card-img"
+            src="https://img500.exportersindia.com/product_images/bc-500/2024/5/12599205/driving-license-consultancy-service-1715786089-7430449.jpg"
+            alt="License">
+
+            <a href="subpage3.html"
+            class="service-link">
+
+                <h3 class="h7">
+                    License Services
+                </h3>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+function openNav(){
+
+    document.getElementById("mySidenav").style.width = "250px";
+
+}
+
+function closeNav(){
+
+    document.getElementById("mySidenav").style.width = "0";
+
+}
+
+</script>
+
+</body>
+</html>

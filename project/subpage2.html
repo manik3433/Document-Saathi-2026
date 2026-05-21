@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Passport Application</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    overflow-x:hidden;
+    background-image:url('project11.png');
+    background-size:cover;
+    background-position:center;
+}
+
+.navbar{
+    width:100%;
+    height:60px;
+    background:#152836;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:0 20px;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo-btn{
+    padding:8px 18px;
+    background:#647b85;
+    border-radius:20px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu-btn{
+    font-size:30px;
+    cursor:pointer;
+    color:white;
+}
+
+.sidenav{
+    height:100vh;
+    width:0;
+    position:fixed;
+    z-index:2000;
+    top:0;
+    left:0;
+    background:#152836;
+    overflow-x:hidden;
+    transition:0.5s;
+    padding-top:60px;
+}
+
+.sidenav a{
+    display:block;
+    padding:12px 30px;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+}
+
+.sidenav a:hover{
+    background:#273275;
+}
+
+.closebtn{
+    position:absolute;
+    top:0;
+    right:20px;
+    font-size:35px;
+}
+
+.form-card{
+    width:100%;
+    max-width:900px;
+    background:white;
+    margin:100px auto 40px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:30px;
+    color:#152836;
+}
+
+.section-title{
+    font-size:20px;
+    font-weight:bold;
+    color:#273275;
+    margin-bottom:20px;
+    margin-top:20px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.input-box{
+    flex:1 1 300px;
+}
+
+.input-box h4,
+.box2 h4{
+    margin-bottom:8px;
+    color:#333;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid{
+    border:2px solid red;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    margin-top:5px;
+    display:block;
+}
+
+textarea{
+    resize:none;
+}
+
+.box2{
+    width:100%;
+}
+
+.submit-btn{
+    width:100%;
+    padding:12px;
+    margin-top:25px;
+    border:none;
+    background:#152836;
+    color:white;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#3a84a9;
+}
+
+@media(max-width:768px){
+
+    .form-card{
+        width:95%;
+        padding:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <span class="menu-btn" onclick="openNav()">&#9776;</span>
+
+    <a class="logo-btn" href="project.html">
+        Document Saathi 2026
+    </a>
+
+</header>
+
+<div id="mySidenav" class="sidenav">
+
+    <a href="javascript:void(0)"
+    class="closebtn"
+    onclick="closeNav()">&times;</a>
+
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="faqs.html">FAQs</a>
+    <a href="rating.html">Rating</a>
+    <a href="#">Contact us</a>
+    <a href="#">+91 800.....00</a>
+
+</div>
+
+<div class="form-card">
+
+    <h1 class="heading">
+        Passport Application
+    </h1>
+
+    <form id="passportForm">
+
+        <div class="section-title">
+            Identity Details
+        </div>
+
+        <div class="container">
+
+            <div class="input-box">
+
+                <h4>Given Name</h4>
+
+                <input type="text"
+                id="fname"
+                placeholder="Enter the First Name">
+
+                <small class="error"></small>
+
+            </div>
+
+            <div class="input-box">
+
+                <h4>Surname</h4>
+
+                <input type="text"
+                id="surname"
+                placeholder="Enter the Surname">
+
+                <small class="error"></small>
+
+            </div>
+
+            <div class="input-box">
+
+                <h4>Date of Birth</h4>
+
+                <input type="date"
+                id="dob">
+
+                <small class="error"></small>
+
+            </div>
+
+            <div class="input-box">
+
+                <h4>Place of Birth</h4>
+
+                <input type="text"
+                id="birthplace"
+                placeholder="Enter the Place of Birth">
+
+                <small class="error"></small>
+
+            </div>
+
+        </div>
+
+        <div class="section-title">
+            Contact & Documents
+        </div>
+
+        <div class="container">
+
+            <div class="input-box">
+
+                <h4>Email Address</h4>
+
+                <input type="email"
+                id="email"
+                placeholder="abcxyz@gmail.com">
+
+                <small class="error"></small>
+
+            </div>
+
+            <div class="input-box">
+
+                <h4>Application Type</h4>
+
+                <select id="applicationType">
+
+                    <option value="">
+                        Choose:-
+                    </option>
+
+                    <option>
+                        Fresh Passport
+                    </option>
+
+                    <option>
+                        Re-issue/Renewal
+                    </option>
+
+                    <option>
+                        Diplomatic
+                    </option>
+
+                </select>
+
+                <small class="error"></small>
+
+            </div>
+
+            <div class="box2">
+
+                <h4>Permanent Home Address</h4>
+
+                <textarea rows="4"
+                id="address"
+                placeholder="Enter full residential address..."></textarea>
+
+                <small class="error"></small>
+
+            </div>
+
+        </div>
+
+        <button type="submit"
+        class="submit-btn">
+
+            Submit
+
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+function openNav(){
+
+    document.getElementById("mySidenav").style.width = "250px";
+
+}
+
+function closeNav(){
+
+    document.getElementById("mySidenav").style.width = "0";
+
+}
+
+document.getElementById("passportForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let valid = true;
+
+    let fname = document.getElementById("fname");
+    let surname = document.getElementById("surname");
+    let dob = document.getElementById("dob");
+    let birthplace = document.getElementById("birthplace");
+    let email = document.getElementById("email");
+    let applicationType = document.getElementById("applicationType");
+    let address = document.getElementById("address");
+
+    let errors = document.querySelectorAll(".error");
+
+    errors.forEach(error => error.innerHTML = "");
+
+    document.querySelectorAll("input, select, textarea").forEach(field => {
+        field.classList.remove("invalid");
+    });
+
+    if(fname.value.trim() === ""){
+
+        fname.nextElementSibling.innerHTML =
+        "Given Name is required";
+
+        fname.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(surname.value.trim() === ""){
+
+        surname.nextElementSibling.innerHTML =
+        "Surname is required";
+
+        surname.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(dob.value === ""){
+
+        dob.nextElementSibling.innerHTML =
+        "Date of Birth is required";
+
+        dob.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(birthplace.value.trim() === ""){
+
+        birthplace.nextElementSibling.innerHTML =
+        "Place of Birth is required";
+
+        birthplace.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(email.value.trim() === ""){
+
+        email.nextElementSibling.innerHTML =
+        "Email Address is required";
+
+        email.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(applicationType.value === ""){
+
+        applicationType.nextElementSibling.innerHTML =
+        "Please select Application Type";
+
+        applicationType.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(address.value.trim() === ""){
+
+        address.nextElementSibling.innerHTML =
+        "Permanent Address is required";
+
+        address.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(valid){
+
+        alert("Thank You! You will be notified soon.");
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

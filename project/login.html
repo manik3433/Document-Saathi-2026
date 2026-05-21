@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Login Page</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    min-height:100vh;
+    background-image:url('project11.png');
+    background-size:cover;
+    background-position:center;
+    overflow-x:hidden;
+}
+
+.navbar{
+    width:100%;
+    height:60px;
+    background:#152836;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:0 20px;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo-btn{
+    padding:8px 18px;
+    background:#647b85;
+    border-radius:20px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu-btn{
+    font-size:30px;
+    cursor:pointer;
+    color:white;
+}
+
+.sidenav{
+    height:100vh;
+    width:0;
+    position:fixed;
+    z-index:2000;
+    top:0;
+    left:0;
+    background:#152836;
+    overflow-x:hidden;
+    transition:0.5s;
+    padding-top:60px;
+}
+
+.sidenav a{
+    display:block;
+    padding:12px 30px;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+}
+
+.sidenav a:hover{
+    background:#273275;
+}
+
+.closebtn{
+    position:absolute;
+    top:0;
+    right:20px;
+    font-size:35px;
+}
+
+.login-page{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:100px 20px 40px;
+}
+
+.container{
+    width:100%;
+    max-width:450px;
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.headline{
+    text-align:center;
+    color:#152836;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+h5{
+    margin-bottom:8px;
+    color:#263456;
+    font-size:15px;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.login{
+    width:100%;
+    padding:12px;
+    background:#152836;
+    color:white;
+    border:none;
+    border-radius:8px;
+    margin-top:20px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.login:hover{
+    background:#273275;
+}
+
+@media(max-width:768px){
+
+    .container{
+        padding:25px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<span class="menu-btn"
+onclick="openNav()">
+
+&#9776;
+
+</span>
+
+<a class="logo-btn"
+href="project.html">
+
+Document Saathi 2026
+
+</a>
+
+</header>
+
+<div id="mySidenav"
+class="sidenav">
+
+<a href="javascript:void(0)"
+class="closebtn"
+onclick="closeNav()">
+
+&times;
+
+</a>
+
+<a href="about.html">
+
+About
+
+</a>
+
+<a href="faqs.html">
+
+FAQs
+
+</a>
+
+<a href="rating.html">
+
+Rating
+
+</a>
+
+<a href="#">
+
+Contact us
+
+</a>
+
+<a href="#">
+
++91 800.....00
+
+</a>
+
+</div>
+
+<div class="login-page">
+
+<div class="container">
+
+<h1 class="headline">
+
+Document Saathi 2026
+
+</h1>
+
+<form id="loginForm">
+
+<div class="form-group">
+
+<h5>
+
+Applicant Name
+
+</h5>
+
+<input type="text"
+id="name"
+placeholder="Enter name">
+
+<div class="error"
+id="nameError">
+
+</div>
+
+</div>
+
+<div class="form-group">
+
+<h5>
+
+Date of Birth
+
+</h5>
+
+<input type="date"
+id="dob">
+
+<div class="error"
+id="dobError">
+
+</div>
+
+</div>
+
+<div class="form-group">
+
+<h5>
+
+Select State
+
+</h5>
+
+<select class="state"
+id="state">
+
+<option value="">
+
+Choose:-
+
+</option>
+
+<option>
+
+Maharashtra
+
+</option>
+
+<option>
+
+Karnataka
+
+</option>
+
+<option>
+
+Delhi
+
+</option>
+
+<option>
+
+Tamil Nadu
+
+</option>
+
+</select>
+
+<div class="error"
+id="stateError">
+
+</div>
+
+</div>
+
+<button class="login"
+type="submit">
+
+Login
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+function openNav(){
+
+    document.getElementById("mySidenav").style.width = "250px";
+
+}
+
+function closeNav(){
+
+    document.getElementById("mySidenav").style.width = "0";
+
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let valid = true;
+
+    let name =
+    document.getElementById("name").value;
+
+    let dob =
+    document.getElementById("dob").value;
+
+    let state =
+    document.getElementById("state").value;
+
+    document.getElementById("nameError").innerHTML = "";
+
+    document.getElementById("dobError").innerHTML = "";
+
+    document.getElementById("stateError").innerHTML = "";
+
+    if(name === ""){
+
+        document.getElementById("nameError").innerHTML =
+        "Please enter your name";
+
+        valid = false;
+
+    }
+
+    if(dob === ""){
+
+        document.getElementById("dobError").innerHTML =
+        "Please select date of birth";
+
+        valid = false;
+
+    }
+
+    if(state === ""){
+
+        document.getElementById("stateError").innerHTML =
+        "Please select a state";
+
+        valid = false;
+
+    }
+
+    if(valid){
+
+        window.location.href = "project.html";
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

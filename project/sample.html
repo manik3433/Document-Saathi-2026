@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Name and Contact Array</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    padding:30px;
+}
+
+.container{
+    width:400px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+}
+
+button{
+    padding:10px 20px;
+    background:#152836;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.card{
+    background:#e8e8e8;
+    padding:10px;
+    margin-top:10px;
+    border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>User Details</h2>
+
+    <input type="text"
+    id="name"
+    placeholder="Enter Name">
+
+    <input type="number"
+    id="contact"
+    placeholder="Enter Contact Number">
+
+    <button onclick="addUser()">
+        Add User
+    </button>
+
+    <h3>Stored Users</h3>
+
+    <div id="output"></div>
+
+</div>
+
+<script>
+
+let users = [];
+
+function addUser(){
+
+    let name = document.getElementById("name").value;
+    let contact = document.getElementById("contact").value;
+
+    if(name !== "" && contact !== ""){
+
+        let user = {
+            username : name,
+            usercontact : contact
+        };
+
+        users.push(user);
+
+        document.getElementById("name").value = "";
+        document.getElementById("contact").value = "";
+
+        displayUsers();
+
+    }
+
+}
+
+function displayUsers(){
+
+    let output = document.getElementById("output");
+
+    output.innerHTML = "";
+
+    for(let i = 0; i < users.length; i++){
+
+        output.innerHTML +=
+        `
+        <div class="card">
+            <p><b>Name:</b> ${users[i].username}</p>
+            <p><b>Contact:</b> ${users[i].usercontact}</p>
+        </div>
+        `;
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

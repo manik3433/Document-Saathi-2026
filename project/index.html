@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<title>Document Saathi 2026</title>
+
+<script src="project.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    overflow-x:hidden;
+    background-image: url('project11.png');
+}
+
+.navbar{
+    width:100%;
+    height:60px;
+    background:#152836;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:0 20px;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo-btn{
+    padding:8px 18px;
+    background:#647b85;
+    border-radius:20px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu-btn{
+    font-size:30px;
+    cursor:pointer;
+    color:white;
+}
+
+.sidenav{
+    height:100vh;
+    width:0;
+    position:fixed;
+    z-index:2000;
+    top:0;
+    left:0;
+    background:#152836;
+    overflow-x:hidden;
+    transition:0.5s;
+    padding-top:60px;
+}
+
+.sidenav a{
+    display:block;
+    padding:12px 30px;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+}
+
+.sidenav a:hover{
+    background:#273275;
+}
+
+.closebtn{
+    position:absolute;
+    top:0;
+    right:20px;
+    font-size:35px;
+}
+
+.hero{
+    min-height:100vh;
+    padding:100px 20px 50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:50px;
+    text-decoration:underline;
+    text-shadow:#000 2px 2px 2px;
+    margin-bottom:20px;
+}
+
+.hero img{
+    width:100%;
+    max-width:500px;
+    height:auto;
+}
+
+.how,
+.other,
+.download,
+.purpose{
+    width:100%;
+    padding:40px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+.how h2,
+.other h2,
+.download h2{
+    color:white;
+    padding:12px 20px;
+    border-radius:20px;
+    text-shadow:#000 2px 2px 2px;
+}
+
+.how h2{
+    background:darkgray;
+    border:1px solid black;
+}
+
+.other h2{
+    background:#283546;
+    border:2px solid black;
+    max-width:600px;
+}
+
+.download h2{
+    background:#152836;
+    border:2px solid #1a2837;
+    max-width:400px;
+}
+
+.img1
+{
+    width:100%;
+    max-width:800px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.img2{
+    width:100%;
+    max-width:800px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.text,
+.text3{
+    max-width:800px;
+    text-align:left;
+    margin-top:20px;
+}
+
+.text ol,
+.text3 ol{
+    padding-left:20px;
+}
+
+.btn-action,
+.btn-learn{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+    font-size:15px;
+}
+
+.btn-helpful{
+    background:#273275;
+    color:white;
+}
+
+.btn-not{
+    background:#647b85;
+    color:white;
+}
+
+.btn-learn{
+    background:#152836;
+    color:white;
+}
+
+video{
+    width:100%;
+    max-width:500px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.purpose h2{
+    background:#273275;
+    color:white;
+    border:2px solid #283546;
+    border-radius:20px;
+    padding:10px 20px;
+    margin-bottom:20px;
+}
+
+#demo{
+    background:white;
+    color:black;
+    border:2px solid black;
+    box-shadow:#000 2px 2px 2px;
+    padding:20px;
+    border-radius:10px;
+    max-width:900px;
+    line-height:1.6;
+}
+
+.footer{
+    width:100%;
+    background:#152836;
+    padding:20px;
+    text-align:center;
+    margin-top:40px;
+}
+
+.copyright{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+hr{
+    width:90%;
+    margin:30px auto;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    .how h2,
+    .other h2,
+    .download h2{
+        width:95%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <span class="menu-btn" onclick="openNav()">&#9776;</span>
+
+    <a class="logo-btn" href="project.html">
+        Document Saathi 2026
+    </a>
+
+</header>
+
+<div id="mySidenav" class="sidenav">
+
+    <a href="javascript:void(0)"
+    class="closebtn"
+    onclick="closeNav()">&times;</a>
+
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="faqs.html">FAQs</a>
+    <a href="rating.html">Rating</a>
+    <a href="#">Contact us</a>
+    <a href="#">+91 800.....00</a>
+
+</div>
+
+<section class="hero">
+
+    <h1>नमस्ते!</h1>
+
+    <img src="project3.png" alt="Document Saathi">
+
+</section>
+
+<section class="how">
+
+    <h2>How to apply for Documents!</h2>
+
+    <img class="img1"
+    src="project1.png"
+    alt="Apply Documents">
+
+    <br>
+
+    <button class="btn-action btn-helpful"
+    onclick="alert('We will work on the issue')">
+
+        Yes, Helpful
+
+    </button>
+
+    <button class="btn-action btn-not"
+    onclick="alert('Thanks for your valuable feedback')">
+
+        No, Improvements needed
+
+    </button>
+
+</section>
+
+<hr>
+
+<section class="other">
+
+    <h2>Other methods to apply documents</h2>
+
+    <section class="text">
+
+        <ol>
+
+            <li>
+                Visit the nearest government office or service center.
+            </li>
+
+            <li>
+                Fill out a physical application form available at the center.
+            </li>
+
+            <li>
+                Submit the required documents in person.
+            </li>
+
+            <li>
+                Make the payment at the designated counter.
+            </li>
+
+            <li>
+                Receive a receipt and tracking number for your application.
+            </li>
+
+        </ol>
+
+        <video autoplay loop>
+
+            <source src="document.mp4" type="video/mp4">
+
+        </video>
+
+    </section>
+
+</section>
+
+<hr>
+
+<section class="download">
+
+    <h2>How to download documents</h2>
+
+    <section class="text3">
+
+        <ol>
+
+            <li>
+                Log in to your account on our website.
+            </li>
+
+            <li>
+                Navigate to the "My Documents" section.
+            </li>
+
+            <li>
+                Select the document you wish to download.
+            </li>
+
+            <li>
+                Click on the "Download" button next to the document.
+            </li>
+
+            <li>
+                Save the document to your device for future reference.
+            </li>
+
+        </ol>
+
+        <img class="img2"
+        src="project2.png"
+        alt="Download Documents">
+
+    </section>
+
+    <br>
+
+    <img class="img3"
+    src="https://thumbs.dreamstime.com/b/businessman-giving-thumbs-up-happy-office-52861648.jpg"
+    width="300";
+    height="300";
+    border-radius="100px";
+    alt="">
+
+</section>
+
+<section class="purpose">
+
+    <h2>Purpose</h2>
+
+    <p id="demo">
+
+        To provide easy access to government document services
+        for citizens, ensuring convenience and efficiency.
+
+        <br><br>
+
+        Our platform aims to streamline the application and
+        renewal processes for various government-issued documents,
+        enhancing user experience and satisfaction.
+
+    </p>
+
+    <br>
+
+    <button class="btn-learn"
+    onclick='document.getElementById("demo").innerHTML =
+    "Document Saathi 2026 is an innovative digital platform designed to simplify the complex process of creating, managing, and obtaining essential paperwork through a user-centric automated interface. By integrating a vast library of professionally crafted templates with intuitive document generation technology, the website allows users to input their specific details and instantly produce customized files.";'>
+
+        Learn More
+
+    </button>
+
+</section>
+
+<section class="footer">
+
+    <a class="copyright"
+    href="copyright.html">
+
+        © Document Saathi 2026
+
+    </a>
+
+</section>
+
+<script>
+
+function openNav(){
+
+    document.getElementById("mySidenav").style.width = "250px";
+
+}
+
+function closeNav(){
+
+    document.getElementById("mySidenav").style.width = "0";
+
+}
+
+</script>
+
+</body>
+
+</html>

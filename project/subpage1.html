@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aadhaar Form</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f6f8fa;
+    overflow-x:hidden;
+    background-image:url('project11.png');
+    background-size:cover;
+    background-position:center;
+}
+
+.navbar{
+    width:100%;
+    height:60px;
+    background:#152836;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:0 20px;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo-btn{
+    padding:8px 18px;
+    background:#647b85;
+    border-radius:20px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu-btn{
+    font-size:30px;
+    cursor:pointer;
+    color:white;
+}
+
+.sidenav{
+    height:100vh;
+    width:0;
+    position:fixed;
+    z-index:2000;
+    top:0;
+    left:0;
+    background:#152836;
+    overflow-x:hidden;
+    transition:0.5s;
+    padding-top:60px;
+}
+
+.sidenav a{
+    display:block;
+    padding:12px 30px;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+}
+
+.sidenav a:hover{
+    background:#273275;
+}
+
+.closebtn{
+    position:absolute;
+    top:0;
+    right:20px;
+    font-size:35px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    margin:100px auto 40px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    margin-bottom:20px;
+    border-bottom:1px solid #eaecef;
+    padding-bottom:10px;
+}
+
+h3{
+    font-size:16px;
+    margin-top:20px;
+    margin-bottom:10px;
+    color:#586069;
+    text-transform:uppercase;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+input[type="text"],
+input[type="date"]{
+    width:100%;
+    padding:10px;
+    font-size:14px;
+    border:1px solid #d1d5da;
+    border-radius:5px;
+}
+
+input.invalid{
+    border:2px solid red;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    margin-top:5px;
+    display:block;
+}
+
+.checkbox{
+    margin-top:20px;
+}
+
+.checkbox label{
+    display:inline;
+    font-weight:normal;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    background:#12273e;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    margin-top:20px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#3a84a9;
+}
+
+@media(max-width:768px){
+
+    .container{
+        width:95%;
+        padding:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <span class="menu-btn" onclick="openNav()">&#9776;</span>
+
+    <a class="logo-btn" href="project.html">
+        Document Saathi 2026
+    </a>
+
+</header>
+
+<div id="mySidenav" class="sidenav">
+
+    <a href="javascript:void(0)"
+    class="closebtn"
+    onclick="closeNav()">&times;</a>
+
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="faqs.html">FAQs</a>
+    <a href="rating.html">Rating</a>
+    <a href="#">Contact us</a>
+    <a href="#">+91 800.....00</a>
+
+</div>
+
+<div class="container">
+
+    <h2>Aadhaar Form</h2>
+
+    <form id="aadhaarForm">
+
+        <h3>Identity</h3>
+
+        <div class="form-group">
+
+            <label>Full Name</label>
+
+            <input type="text"
+            id="fname"
+            placeholder="Enter Full Name">
+
+            <small class="error"></small>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Birth Date</label>
+
+            <input type="date"
+            id="dob">
+
+            <small class="error"></small>
+
+        </div>
+
+        <h3>Contact</h3>
+
+        <div class="form-group">
+
+            <label>Mobile Number</label>
+
+            <input type="text"
+            id="phone"
+            placeholder="Enter Mobile Number"
+            maxlength="10">
+
+            <small class="error"></small>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Pin Code</label>
+
+            <input type="text"
+            id="pincode"
+            placeholder="Enter Pin Code"
+            maxlength="6">
+
+            <small class="error"></small>
+
+        </div>
+
+        <div class="checkbox">
+
+            <input type="checkbox"
+            id="terms">
+
+            <label for="terms">
+                I agree the details are correct.
+            </label>
+
+            <small class="error" id="checkError"></small>
+
+        </div>
+
+        <button type="submit"
+        class="btn">
+
+            Finish Enrollment
+
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+function openNav(){
+
+    document.getElementById("mySidenav").style.width = "250px";
+
+}
+
+function closeNav(){
+
+    document.getElementById("mySidenav").style.width = "0";
+
+}
+
+document.getElementById("aadhaarForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let valid = true;
+
+    let fname = document.getElementById("fname");
+    let dob = document.getElementById("dob");
+    let phone = document.getElementById("phone");
+    let pincode = document.getElementById("pincode");
+    let terms = document.getElementById("terms");
+
+    let errors = document.querySelectorAll(".error");
+
+    errors.forEach(error => error.innerHTML = "");
+
+    document.querySelectorAll("input").forEach(input => {
+        input.classList.remove("invalid");
+    });
+
+    if(fname.value.trim() === ""){
+
+        fname.nextElementSibling.innerHTML =
+        "Full Name is required";
+
+        fname.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(dob.value === ""){
+
+        dob.nextElementSibling.innerHTML =
+        "Birth Date is required";
+
+        dob.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(phone.value.trim() === ""){
+
+        phone.nextElementSibling.innerHTML =
+        "Mobile Number is required";
+
+        phone.classList.add("invalid");
+
+        valid = false;
+
+    }
+    else if(phone.value.length !== 10){
+
+        phone.nextElementSibling.innerHTML =
+        "Mobile Number must be 10 digits";
+
+        phone.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(pincode.value.trim() === ""){
+
+        pincode.nextElementSibling.innerHTML =
+        "Pin Code is required";
+
+        pincode.classList.add("invalid");
+
+        valid = false;
+
+    }
+    else if(pincode.value.length !== 6){
+
+        pincode.nextElementSibling.innerHTML =
+        "Pin Code must be 6 digits";
+
+        pincode.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(!terms.checked){
+
+        document.getElementById("checkError").innerHTML =
+        "Please agree before submitting";
+
+        valid = false;
+    }
+
+    if(valid){
+
+        alert("Thank You! You will be notified soon.");
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

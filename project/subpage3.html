@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DL Application</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:#e2e8f0;
+    color:#2d3748;
+    overflow-x:hidden;
+    background-image:url('project11.png');
+    background-size:cover;
+    background-position:center;
+}
+
+.navbar{
+    width:100%;
+    height:60px;
+    background:#152836;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:0 20px;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo-btn{
+    padding:8px 18px;
+    background:#647b85;
+    border-radius:20px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu-btn{
+    font-size:30px;
+    cursor:pointer;
+    color:white;
+}
+
+.sidenav{
+    height:100vh;
+    width:0;
+    position:fixed;
+    z-index:2000;
+    top:0;
+    left:0;
+    background:#152836;
+    overflow-x:hidden;
+    transition:0.5s;
+    padding-top:60px;
+}
+
+.sidenav a{
+    display:block;
+    padding:12px 30px;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+}
+
+.sidenav a:hover{
+    background:#273275;
+}
+
+.closebtn{
+    position:absolute;
+    top:0;
+    right:20px;
+    font-size:35px;
+}
+
+.container{
+    width:100%;
+    max-width:550px;
+    margin:100px auto 40px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.headline{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.headline h1{
+    background:#4a5568;
+    color:white;
+    font-size:22px;
+    padding:10px 20px;
+    border-radius:20px;
+    display:inline-block;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+h5{
+    font-size:15px;
+    color:#263456;
+    margin-bottom:8px;
+}
+
+input[type="text"],
+input[type="date"],
+select{
+    width:100%;
+    padding:10px;
+    border:1px solid #cbd5e0;
+    border-radius:5px;
+    font-size:15px;
+    background:#f8fafc;
+}
+
+input.invalid,
+select.invalid{
+    border:2px solid red;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    margin-top:5px;
+    display:block;
+}
+
+section h3{
+    font-size:17px;
+    color:#4a5568;
+    margin-bottom:10px;
+}
+
+.checkbox{
+    background:#edf2f7;
+    padding:15px;
+    border-radius:5px;
+    margin-bottom:20px;
+}
+
+.checkbox-item{
+    display:block;
+    margin-bottom:10px;
+    font-size:15px;
+}
+
+.btn-submit{
+    width:100%;
+    background:#2d3748;
+    color:white;
+    padding:14px;
+    border:none;
+    border-radius:5px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.btn-submit:hover{
+    background:#1a202c;
+}
+
+@media(max-width:768px){
+
+    .container{
+        width:95%;
+        padding:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <span class="menu-btn" onclick="openNav()">&#9776;</span>
+
+    <a class="logo-btn" href="project.html">
+        Document Saathi 2026
+    </a>
+
+</header>
+
+<div id="mySidenav" class="sidenav">
+
+    <a href="javascript:void(0)"
+    class="closebtn"
+    onclick="closeNav()">&times;</a>
+
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="faqs.html">FAQs</a>
+    <a href="rating.html">Rating</a>
+    <a href="#">Contact us</a>
+    <a href="#">+91 800.....00</a>
+
+</div>
+
+<div class="container">
+
+    <div class="headline">
+
+        <h1>DL Application</h1>
+
+    </div>
+
+    <form id="dlForm">
+
+        <div class="form-group">
+
+            <h5>Applicant Name</h5>
+
+            <input type="text"
+            id="name"
+            placeholder="Enter name">
+
+            <small class="error"></small>
+
+        </div>
+
+        <div class="form-group">
+
+            <h5>Date of Birth</h5>
+
+            <input type="date"
+            id="dob">
+
+            <small class="error"></small>
+
+        </div>
+
+        <div class="form-group">
+
+            <h5>Select State</h5>
+
+            <select id="state">
+
+                <option value="">
+                    Choose:-
+                </option>
+
+                <option>Maharashtra</option>
+                <option>Karnataka</option>
+                <option>Delhi</option>
+                <option>Tamil Nadu</option>
+
+            </select>
+
+            <small class="error"></small>
+
+        </div>
+
+        <section>
+
+            <h3>Vehicle Category</h3>
+
+            <div class="checkbox">
+
+                <label class="checkbox-item">
+
+                    <input type="checkbox"
+                    class="vehicle">
+
+                    Motorcycle with Gear (MCWG)
+
+                </label>
+
+                <label class="checkbox-item">
+
+                    <input type="checkbox"
+                    class="vehicle">
+
+                    Light Motor Vehicle (LMV)
+
+                </label>
+
+                <small class="error" id="vehicleError"></small>
+
+            </div>
+
+        </section>
+
+        <button type="submit"
+        class="btn-submit">
+
+            Submit
+
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+function openNav(){
+
+    document.getElementById("mySidenav").style.width = "250px";
+
+}
+
+function closeNav(){
+
+    document.getElementById("mySidenav").style.width = "0";
+
+}
+
+document.getElementById("dlForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let valid = true;
+
+    let name = document.getElementById("name");
+    let dob = document.getElementById("dob");
+    let state = document.getElementById("state");
+
+    let vehicles = document.querySelectorAll(".vehicle");
+
+    let vehicleChecked = false;
+
+    let errors = document.querySelectorAll(".error");
+
+    errors.forEach(error => error.innerHTML = "");
+
+    document.querySelectorAll("input, select").forEach(field => {
+        field.classList.remove("invalid");
+    });
+
+    if(name.value.trim() === ""){
+
+        name.nextElementSibling.innerHTML =
+        "Applicant Name is required";
+
+        name.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(dob.value === ""){
+
+        dob.nextElementSibling.innerHTML =
+        "Date of Birth is required";
+
+        dob.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(state.value === ""){
+
+        state.nextElementSibling.innerHTML =
+        "Please select a State";
+
+        state.classList.add("invalid");
+
+        valid = false;
+    }
+
+    vehicles.forEach(vehicle => {
+
+        if(vehicle.checked){
+
+            vehicleChecked = true;
+
+        }
+
+    });
+
+    if(!vehicleChecked){
+
+        document.getElementById("vehicleError").innerHTML =
+        "Please select at least one Vehicle Category";
+
+        valid = false;
+    }
+
+    if(valid){
+
+        alert("Thank You! You will be notified soon.");
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

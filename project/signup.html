@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Account</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    min-height:100vh;
+    background-image:url('project11.png');
+    background-size:cover;
+    background-position:center;
+    overflow-x:hidden;
+}
+
+.navbar{
+    width:100%;
+    height:60px;
+    background:#152836;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:0 20px;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo-btn{
+    padding:8px 18px;
+    background:#647b85;
+    border-radius:20px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu-btn{
+    font-size:30px;
+    cursor:pointer;
+    color:white;
+}
+
+.sidenav{
+    height:100vh;
+    width:0;
+    position:fixed;
+    z-index:2000;
+    top:0;
+    left:0;
+    background:#152836;
+    overflow-x:hidden;
+    transition:0.5s;
+    padding-top:60px;
+}
+
+.sidenav a{
+    display:block;
+    padding:12px 30px;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+}
+
+.sidenav a:hover{
+    background:#273275;
+}
+
+.closebtn{
+    position:absolute;
+    top:0;
+    right:20px;
+    font-size:35px;
+}
+
+.main-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:100px 20px 40px;
+}
+
+.form-box{
+    width:100%;
+    max-width:450px;
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-box h1{
+    text-align:center;
+    color:#152836;
+    margin-bottom:30px;
+}
+
+.input-box{
+    margin-bottom:20px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#333;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.input-box input.invalid{
+    border:2px solid red;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    display:block;
+    margin-top:5px;
+}
+
+.create-btn{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width:100%;
+    padding:12px;
+    background:#152836;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    text-decoration: none;
+}
+
+.create-btn:hover{
+    background:#273275;
+}
+
+.m{
+    text-align:center;
+    margin-top:20px;
+}
+
+@media(max-width:768px){
+
+    .form-box{
+        padding:25px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <span class="menu-btn" onclick="openNav()">&#9776;</span>
+
+    <a class="logo-btn" href="project.html">
+        Document Saathi 2026
+    </a>
+
+</header>
+
+<div id="mySidenav" class="sidenav">
+
+    <a href="javascript:void(0)"
+    class="closebtn"
+    onclick="closeNav()">&times;</a>
+
+    <a href="about.html">About</a>
+    <a href="faqs.html">FAQs</a>
+    <a href="rating.html">Rating</a>
+    <a href="#">Contact us</a>
+    <a href="#">+91 800.....00</a>
+
+</div>
+
+<div class="main-container">
+
+<div class="form-box">
+
+    <h1>Create Account</h1>
+
+    <form id="signupForm">
+
+        <div class="input-box">
+
+            <label>Full Name</label>
+
+            <input 
+            type="text"
+            id="fullname"
+            placeholder="Enter your full name">
+
+            <small class="error"></small>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Email Address</label>
+
+            <input 
+            type="email"
+            id="email"
+            placeholder="Enter your email">
+
+            <small class="error"></small>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Mobile Number</label>
+
+            <input 
+            type="tel"
+            id="mobile"
+            placeholder="Enter mobile number"
+            maxlength="10">
+
+            <small class="error"></small>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Password</label>
+
+            <input 
+            type="password"
+            id="password"
+            placeholder="Create password">
+
+            <small class="error"></small>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Confirm Password</label>
+
+            <input 
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm password">
+
+            <small class="error"></small>
+
+        </div>
+
+        <a href="login.html" type="submit" class="create-btn" onclick="alert('Account Created Successfully!Please login to continue.')">
+            Create Account
+
+        </a>
+
+    </form>
+   <p class="m"> Already have an account? <a href="login.html">Login here</a></p>
+</div>
+
+</div>
+
+<script>
+
+function openNav(){
+
+    document.getElementById("mySidenav").style.width = "250px";
+
+}
+
+function closeNav(){
+
+    document.getElementById("mySidenav").style.width = "0";
+
+}
+
+document.getElementById("signupForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let valid = true;
+
+    let fullname = document.getElementById("fullname");
+    let email = document.getElementById("email");
+    let mobile = document.getElementById("mobile");
+    let password = document.getElementById("password");
+    let confirmPassword = document.getElementById("confirmPassword");
+
+    let errors = document.querySelectorAll(".error");
+
+    errors.forEach(error => error.innerHTML = "");
+
+    document.querySelectorAll("input").forEach(input => {
+        input.classList.remove("invalid");
+    });
+
+    if(fullname.value.trim() === ""){
+
+        fullname.nextElementSibling.innerHTML =
+        "Full Name is required";
+
+        fullname.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(email.value.trim() === ""){
+
+        email.nextElementSibling.innerHTML =
+        "Email is required";
+
+        email.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(mobile.value.trim() === ""){
+
+        mobile.nextElementSibling.innerHTML =
+        "Mobile Number is required";
+
+        mobile.classList.add("invalid");
+
+        valid = false;
+
+    } 
+    else if(mobile.value.length !== 10){
+
+        mobile.nextElementSibling.innerHTML =
+        "Mobile Number must be 10 digits";
+
+        mobile.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(password.value.trim() === ""){
+
+        password.nextElementSibling.innerHTML =
+        "Password is required";
+
+        password.classList.add("invalid");
+
+        valid = false;
+
+    } 
+    else if(password.value.length < 6){
+
+        password.nextElementSibling.innerHTML =
+        "Password must contain at least 6 characters";
+
+        password.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(confirmPassword.value.trim() === ""){
+
+        confirmPassword.nextElementSibling.innerHTML =
+        "Confirm Password is required";
+
+        confirmPassword.classList.add("invalid");
+
+        valid = false;
+
+    } 
+    else if(password.value !== confirmPassword.value){
+
+        confirmPassword.nextElementSibling.innerHTML =
+        "Passwords do not match";
+
+        confirmPassword.classList.add("invalid");
+
+        valid = false;
+    }
+
+    if(valid){
+
+        alert("Account Created Successfully!");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

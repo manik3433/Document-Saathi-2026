@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Website Rating</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    overflow-x:hidden;
+      background-image: url('project11.png');
+}
+
+.navbar{
+    width:100%;
+    height:60px;
+    background:#152836;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:0 20px;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo-btn{
+    padding:8px 18px;
+    background:#647b85;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu-btn{
+    font-size:30px;
+    cursor:pointer;
+    color:white;
+}
+
+.sidenav{
+    height:100vh;
+    width:0;
+    position:fixed;
+    top:0;
+    left:0;
+    background:#152836;
+    overflow-x:hidden;
+    transition:0.5s;
+    padding-top:60px;
+}
+
+.sidenav a{
+    display:block;
+    padding:12px 30px;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+}
+
+.sidenav a:hover{
+    background:#273275;
+}
+
+.closebtn{
+    position:absolute;
+    top:0;
+    right:20px;
+    font-size:35px;
+}
+
+.container{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:100px 20px 40px;
+}
+
+.box{
+    background:white;
+    width:100%;
+    max-width:350px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.star{
+    font-size:40px;
+    cursor:pointer;
+    color:gray;
+}
+
+.button5{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    background:#152836;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.feedback-title{
+    background:#647b85;
+    color:white;
+    border:2px solid #152836;
+    border-radius:20px;
+    padding:10px;
+    margin-top:30px;
+    text-align:center;
+}
+
+textarea{
+    width:100%;
+    max-width:350px;
+    height:120px;
+    border-radius:10px;
+    border:2px solid #152836;
+    padding:10px;
+    margin-top:15px;
+    resize:none;
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        padding:0 15px;
+    }
+
+    .box{
+        width:95%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <span class="menu-btn" onclick="openNav()">&#9776;</span>
+
+    <a class="logo-btn" href="project.html">
+        Document Saathi 2026
+    </a>
+
+</header>
+
+<div id="mySidenav" class="sidenav">
+
+    <a href="javascript:void(0)"
+    class="closebtn"
+    onclick="closeNav()">&times;</a>
+
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="faqs.html">FAQs</a>
+    <a href="rating.html">Rating</a>
+    <a href="#">Contact us</a>
+    <a href="#">+91 800.....00</a>
+
+</div>
+
+<div class="container">
+
+    <div class="box">
+
+        <h2>Rate Our Website</h2>
+
+        <br>
+
+        <span class="star" onclick="rate(1)">★</span>
+        <span class="star" onclick="rate(2)">★</span>
+        <span class="star" onclick="rate(3)">★</span>
+        <span class="star" onclick="rate(4)">★</span>
+        <span class="star" onclick="rate(5)">★</span>
+
+        <br>
+
+        <button class="button5" onclick="submitRating()">
+            Submit
+        </button>
+
+        <h3 id="result"></h3>
+
+    </div>
+
+    <h3 class="feedback-title">
+        Suggest how we can improve our website
+    </h3>
+
+    <textarea placeholder="Enter the feedback..."></textarea>
+
+    <button class="button5"
+    onclick="alert('Thanks for your valuable feedback')">
+        Submit Feedback
+    </button>
+
+</div>
+
+<script>
+
+let value = 0;
+
+function rate(num){
+
+    value = num;
+
+    let stars = document.getElementsByClassName("star");
+
+    for(let i = 0; i < stars.length; i++){
+
+        stars[i].style.color = "gray";
+
+    }
+
+    for(let i = 0; i < num; i++){
+
+        stars[i].style.color = "gold";
+
+    }
+
+}
+
+function submitRating(){
+
+    if(value == 0){
+
+        document.getElementById("result").innerHTML =
+        "Please select a rating";
+
+    }
+
+    else{
+
+        document.getElementById("result").innerHTML =
+        "Thank you for rating us " + value + " stars";
+
+    }
+
+}
+
+function openNav(){
+
+    document.getElementById("mySidenav").style.width = "250px";
+
+}
+
+function closeNav(){
+
+    document.getElementById("mySidenav").style.width = "0";
+
+}
+
+</script>
+
+</body>
+</html>
